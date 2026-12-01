@@ -11,6 +11,7 @@ import { isDoctorArea } from './utils/doctorRoutes';
 import ReceptionPage from './pages/ReceptionPage';
 import TeamPage from './pages/TeamPage';
 import OperationsPage from './pages/OperationsPage';
+import ClinicasDemo from './clinicas-demo/ClinicasDemo';
 
 // Páginas - Doctor
 import LoginPage from './pages/LoginPage';
@@ -142,6 +143,15 @@ function PageTracker() {
 function AppContent() {
   const location = useLocation();
   const { isAuthenticated, loading, isSubscriptionExpired, user, sessionError, retrySession } = useAuth();
+
+  // Demo comercial "TurnoHub Clínicas": pública, autónoma y sin backend (datos en localStorage).
+  if (location.pathname === '/clinicas-demo' || location.pathname.startsWith('/clinicas-demo/')) {
+    return (
+      <Routes>
+        <Route path="/clinicas-demo/*" element={<ClinicasDemo />} />
+      </Routes>
+    );
+  }
 
   if (loading) {
     return <Loading />;

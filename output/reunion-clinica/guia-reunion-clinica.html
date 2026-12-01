@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Guía de reunión · Clínica</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  :root {
+    --teal: #11675f;
+    --teal-soft: #e6f3f0;
+    --coral: #c9663b;
+    --ink: #1b2a28;
+    --ink-2: #4a5a57;
+    --ink-3: #7b8986;
+    --line: #c9d1cd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.4;
+    background: #fff;
+  }
+  .page { max-width: 182mm; margin: 0 auto; }
+  h1 { font-size: 20pt; margin: 0; letter-spacing: -0.02em; }
+  h2 {
+    font-size: 12.5pt;
+    margin: 0 0 6px;
+    padding: 6px 10px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 5px;
+    break-after: avoid;
+  }
+  h2.sub { font-size: 11pt; margin: 14px 0 6px; padding: 0; background: none; color: var(--teal); border-radius: 0; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; color: var(--teal); }
+  p { margin: 0 0 6px; }
+  .muted { color: var(--ink-3); font-size: 9pt; }
+
+  .top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--teal); padding-bottom: 8px; margin-bottom: 10px; }
+  .brand { font-size: 9pt; font-weight: 700; color: var(--teal); letter-spacing: .08em; text-transform: uppercase; }
+
+  .datos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 14px; margin-bottom: 12px; }
+  .dato { font-size: 9pt; color: var(--ink-2); border-bottom: 1px solid var(--line); padding: 10px 0 2px; }
+  .dato.wide { grid-column: span 2; }
+
+  .box { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; break-inside: avoid; }
+  .box.soft { background: var(--teal-soft); border-color: #cfe6e1; }
+  .box.script { border-left: 0; background: #fbf3ee; border-color: #f0d9cc; }
+  .script em { font-style: normal; font-weight: 600; }
+
+  .timing { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .timing div { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 9pt; }
+  .timing strong { display: block; font-size: 10pt; }
+
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { padding: 2px 0 2px 20px; position: relative; font-size: 9.5pt; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 5px; width: 10px; height: 10px; border: 1.3px solid var(--ink-2); border-radius: 2px; }
+
+  section { margin-bottom: 12px; }
+  .q { break-inside: avoid; margin-bottom: 7px; }
+  .q p { margin: 0; font-weight: 600; }
+  .q .star { color: var(--coral); font-weight: 800; margin-right: 3px; }
+  .q .hint { font-weight: 400; color: var(--ink-3); font-size: 8.8pt; }
+  .lines { height: calc(var(--n, 2) * 7.2mm); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(7.2mm - 1px), var(--line) calc(7.2mm - 1px), var(--line) 7.2mm); }
+  .l1 { --n: 1; } .l2 { --n: 2; } .l3 { --n: 3; } .l4 { --n: 4; } .l6 { --n: 6; }
+
+  .tip { font-size: 9pt; color: var(--ink-2); background: #f5f5f1; border-radius: 5px; padding: 6px 9px; margin: 4px 0 10px; break-inside: avoid; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--teal-soft); color: var(--teal); font-size: 9pt; }
+  td.write { height: 9mm; }
+  .center { text-align: center; }
+
+  .break { break-before: page; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .legend { font-size: 9pt; color: var(--ink-2); margin-bottom: 8px; }
+  .legend b { color: var(--coral); }
+  footer.note { margin-top: 10px; font-size: 8.5pt; color: var(--ink-3); text-align: center; }
+
+  @media screen {
+    body { background: #ecece7; padding: 20px 0; }
+    .page { background: #fff; padding: 14mm; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div>
+      <div class="brand">TurnoHub · Reunión de diagnóstico</div>
+      <h1>Guía de preguntas para la clínica</h1>
+    </div>
+    <div class="muted">Objetivo: entender el problema actual<br>para proponer una solución a medida</div>
+  </div>
+
+  <div class="datos">
+    <div class="dato wide">Clínica:</div>
+    <div class="dato">Fecha:</div>
+    <div class="dato wide">Con quién (nombre y rol):</div>
+    <div class="dato">Hora:</div>
+    <div class="dato wide">Otros presentes:</div>
+    <div class="dato">Audio grabado: ☐ Sí ☐ No</div>
+  </div>
+
+  <h2 class="sub">Antes de entrar</h2>
+  <div class="two">
+    <div class="box">
+      <ul class="check">
+        <li>Demo abierta: <b>localhost:3000/clinicas-demo</b></li>
+        <li>“Restaurar datos de ejemplo”</li>
+        <li>Nombre de su clínica en Configuración → Datos</li>
+        <li>Notebook cargada · otras pestañas cerradas</li>
+      </ul>
+    </div>
+    <div class="box">
+      <ul class="check">
+        <li>Si la reunión es a la tarde: mostrar la agenda de mañana</li>
+        <li>Pedir permiso para grabar el audio</li>
+        <li>Lapicera y esta guía impresa</li>
+        <li>Recordar: él habla, yo escucho y anoto</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sub">Cómo repartir el tiempo (45–60 min)</h2>
+  <div class="timing">
+    <div><strong>Apertura</strong>5 min</div>
+    <div><strong>Diagnóstico</strong>20–25 min</div>
+    <div><strong>Demo</strong>10–15 min</div>
+    <div><strong>Cierre</strong>5–10 min</div>
+  </div>
+
+  <div class="box script">
+    <p><b>Apertura sugerida:</b> “Gracias por el tiempo. La idea de hoy es <em>entender cómo trabajan con los turnos</em> y qué les complica, para armarles una propuesta a medida. Al final te muestro un prototipo para que te hagas una idea. ¿Te molesta si grabo el audio para no perderme nada? Es solo para mí.”</p>
+  </div>
+
+  <p class="legend"><b>★</b> = imprescindible, si te quedás corto de tiempo. Debajo de cada pregunta, espacio para anotar.</p>
+
+  <section>
+    <h2>1 · La clínica hoy</h2>
+    <div class="q"><p><span class="star">★</span>¿Cuántas sedes tienen, cuántos consultorios y cuántos profesionales atienden?</p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Qué especialidades ofrecen? ¿Cuáles tienen más demanda?</p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Los profesionales son empleados, alquilan consultorio o atienden también en otros lugares?</p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Cuántos turnos dan, más o menos, por día o por semana?</p><div class="lines l1"></div></div>
+  </section>
+
+  <section class="break">
+    <h2>2 · Cómo dan turnos hoy</h2>
+    <div class="q"><p><span class="star">★</span>Contame cómo pide un turno un paciente, paso a paso, desde que llama o escribe hasta que lo atienden.</p><div class="lines l4"></div></div>
+    <div class="q"><p><span class="star">★</span>¿Qué usan hoy para la agenda? <span class="hint">(papel, planilla, sistema, WhatsApp, Google Calendar)</span></p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Por qué canal llegan más pedidos? <span class="hint">(teléfono, WhatsApp, redes, en persona)</span></p><div class="lines l1"></div></div>
+    <div class="q"><p>¿Quién carga y modifica los turnos? ¿Cuántas personas hay en recepción?</p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Cada profesional maneja su propia agenda o la maneja la clínica?</p><div class="lines l2"></div></div>
+  </section>
+
+  <section>
+    <h2>3 · Dónde duele (lo más importante)</h2>
+    <div class="tip">Cuando cuente un problema, repreguntá: <b>“¿Me das un ejemplo de la última vez que pasó?”</b> y <b>“¿Cuánto te cuesta eso?”</b> Marcá con ★ lo que repite o le cambia el tono de voz.</div>
+    <div class="q"><p><span class="star">★</span>¿Qué es lo que más problemas o tiempo les genera hoy con los turnos?</p><div class="lines l4"></div></div>
+    <div class="q"><p><span class="star">★</span>¿Cuántos pacientes faltan sin avisar? ¿Tienen idea de cuánto les cuesta?</p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Les pasa que se superponen turnos o que se dan horarios que el profesional no tiene?</p><div class="lines l2"></div></div>
+  </section>
+
+  <section class="break">
+    <div class="q"><p>¿Cuánto tiempo pasa recepción en el teléfono o WhatsApp confirmando y reprogramando?</p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Pierden pacientes porque no contestan a tiempo o porque no hay turno visible?</p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Qué pasa cuando un profesional cancela su día? ¿Cómo avisan a los pacientes?</p><div class="lines l2"></div></div>
+    <div class="q"><p>Si mañana pudieras resolver una sola cosa, ¿cuál sería?</p><div class="lines l2"></div></div>
+  </section>
+
+  <section>
+    <h2>4 · Profesionales</h2>
+    <div class="q"><p>¿Los profesionales quieren ver su agenda desde el celular?</p><div class="lines l1"></div></div>
+    <div class="q"><p>¿Alguno ya usa un sistema propio o Google Calendar? ¿Se resistirían a cambiar?</p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Quién define los horarios de cada profesional y cada cuánto cambian?</p><div class="lines l2"></div></div>
+  </section>
+
+  <section>
+    <h2>5 · Pacientes</h2>
+    <div class="q"><p>¿Les gustaría que los pacientes reserven solos, online, a cualquier hora?</p><div class="lines l1"></div></div>
+    <div class="q"><p>¿Mandan recordatorios hoy? ¿Por qué medio?</p><div class="lines l1"></div></div>
+    <div class="q"><p>¿Trabajan con obras sociales o prepagas? ¿Eso cambia cómo se da el turno? <span class="hint">(autorizaciones, cupos)</span></p><div class="lines l2"></div></div>
+  </section>
+
+  <section class="break">
+    <h2>6 · Información y control</h2>
+    <div class="q"><p>¿Qué números miran hoy, o quisieran mirar? <span class="hint">(ocupación, ausentismo, cancelaciones, turnos por profesional)</span></p><div class="lines l2"></div></div>
+    <div class="q"><p>¿Quién necesita ver qué? <span class="hint">(recepción, administración, cada profesional)</span></p><div class="lines l2"></div></div>
+  </section>
+
+  <section>
+    <h2>7 · Decisión y próximos pasos</h2>
+    <div class="q"><p><span class="star">★</span>¿Probaron otro sistema antes? ¿Qué les gustó y qué no?</p><div class="lines l2"></div></div>
+    <div class="q"><p><span class="star">★</span>¿Quién más participa en la decisión además de vos?</p><div class="lines l1"></div></div>
+    <div class="q"><p>¿Para cuándo les gustaría tenerlo funcionando?</p><div class="lines l1"></div></div>
+    <div class="q"><p>¿Tienen un presupuesto pensado, o preferís que te arme una propuesta y lo vemos?</p><div class="lines l1"></div></div>
+  </section>
+
+  <section>
+    <h2>Números clave</h2>
+    <table>
+      <tr><th style="width:42%">Dato</th><th>Respuesta</th></tr>
+      <tr><td>Sedes / consultorios</td><td class="write"></td></tr>
+      <tr><td>Profesionales</td><td class="write"></td></tr>
+      <tr><td>Turnos por día (aprox.)</td><td class="write"></td></tr>
+      <tr><td>Ausentismo (% o cantidad por semana)</td><td class="write"></td></tr>
+      <tr><td>Personas en recepción</td><td class="write"></td></tr>
+      <tr><td>Canal principal de pedidos</td><td class="write"></td></tr>
+      <tr><td>Sistema o herramienta actual</td><td class="write"></td></tr>
+    </table>
+  </section>
+
+  <section class="break">
+    <h2>Demo: qué mostrar según lo que te contó</h2>
+    <p class="muted">Tildá solo lo que responde a sus problemas. Arrancá con: “Esto es un prototipo con datos inventados, para que te imagines cómo funcionaría”.</p>
+    <table>
+      <tr><th style="width:4%"></th><th style="width:40%">Si le duele…</th><th>Mostrar</th></tr>
+      <tr><td class="center">☐</td><td>Desorden en recepción, no saber qué pasa hoy</td><td><b>Resumen</b>: turnos del día, pendientes, en espera, huecos libres</td></tr>
+      <tr><td class="center">☐</td><td>Superposiciones, agendas de varios profesionales</td><td><b>Agenda</b> semanal y diaria; crear un turno tocando un espacio libre</td></tr>
+      <tr><td class="center">☐</td><td>Teléfono y WhatsApp saturados</td><td><b>Vista del paciente</b>: reserva completa → volver al panel y ver el turno (momento “wow”)</td></tr>
+      <tr><td class="center">☐</td><td>Ausencias</td><td><b>Configuración → Recordatorios</b> con pedido de confirmación</td></tr>
+      <tr><td class="center">☐</td><td>Profesionales con agenda propia</td><td><b>Profesionales</b>: invitar, cuenta vinculada, “Simular que acepta”</td></tr>
+      <tr><td class="center">☐</td><td>Varias sedes</td><td><b>Selector de sede</b> y pantalla <b>Sedes</b></td></tr>
+    </table>
+    <div class="tip" style="margin-top:8px">No prometas integraciones como si ya estuvieran listas: “Eso se puede integrar, lo vemos en la propuesta”. No hables de precio antes de entender el problema. La demo no maneja historia clínica: si la necesita, anotalo como requisito.</div>
+
+    <h3>Reacciones durante la demo</h3>
+    <div class="lines l4"></div>
+  </section>
+
+  <section>
+    <h2>Cierre</h2>
+    <div class="box script">
+      <p><b>Resumen:</b> “Si entendí bien, lo que más les duele es…”</p>
+    </div>
+    <div class="q"><p>Los 3 problemas principales (en sus palabras)</p>
+      <div class="lines l1"></div><div class="lines l1"></div><div class="lines l1"></div>
+    </div>
+    <table>
+      <tr><th style="width:42%">Próximo paso acordado</th><td class="write"></td></tr>
+      <tr><th>Fecha para presentar la propuesta</th><td class="write"></td></tr>
+      <tr><th>Contacto de recepción (nombre / teléfono)</th><td class="write"></td></tr>
+    </table>
+    <h3>Mis ideas de solución (pasá las notas a limpio el mismo día)</h3>
+    <div class="lines l3"></div>
+  </section>
+
+</div>
+</body>
+</html>
